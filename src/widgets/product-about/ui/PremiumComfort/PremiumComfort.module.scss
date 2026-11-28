@@ -33,7 +33,9 @@
 .stage {
   position: relative;
   margin-top: 28px;
-  overflow: hidden;
+  // `clip`, not `hidden`: the closed size panel sits off to the right and must not
+  // be scrollable into view.
+  overflow: clip;
   border-radius: abstract.$radius-lg;
   box-shadow: 0 10px 30px rgb(19 37 74 / 16%);
   aspect-ratio: 7 / 6;
@@ -52,7 +54,7 @@
 
   @include abstract.media-down(md) {
     position: relative;
-    overflow: hidden;
+    overflow: clip;
     border-radius: abstract.$radius-lg;
     box-shadow: 0 10px 30px rgb(19 37 74 / 16%);
   }

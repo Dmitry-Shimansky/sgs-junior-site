@@ -1,0 +1,305 @@
+@use '../../../../styles/abstract' as abstract;
+
+$navy: abstract.palette('navy', 500);
+$duration: 0.45s;
+$easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+// Share of the photo the panel covers.
+$panel-width: 47%;
+$panel-width-lg: 62%;
+$panel-width-md: 86%;
+
+// Fills the photo area (desktop/tablet) and paints above the feature cards.
+.sizeGuide {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(19 37 74 / 45%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity $duration $easing,
+    visibility 0s $duration;
+
+  .open & {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity $duration $easing;
+  }
+}
+
+// --- Tab on the right edge; it rides along the panel's left edge -------------
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 10px;
+  border: 0;
+  border-radius: abstract.$radius-md 0 0 abstract.$radius-md;
+  background: $navy;
+  box-shadow: -4px 4px 14px rgb(19 37 74 / 30%);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: abstract.$font-weight-700;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    right $duration $easing,
+    background-color 0.2s;
+
+  &:hover {
+    background: color-mix(in srgb, #{$navy} 85%, #fff);
+  }
+
+  &:focus-visible {
+    @include abstract.focus-ring(var(--color-accent), 3px);
+  }
+
+  .open & {
+    right: $panel-width;
+  }
+
+  @include abstract.media-down(lg) {
+    .open & {
+      right: $panel-width-lg;
+    }
+  }
+
+  @include abstract.media-down(md) {
+    top: 40%;
+    padding: 12px 8px;
+    font-size: 0.85rem;
+
+    .open & {
+      right: $panel-width-md;
+    }
+  }
+}
+
+.toggleIcon {
+  display: block;
+  transition: transform $duration $easing;
+
+  .open & {
+    transform: rotate(180deg);
+  }
+}
+
+// Reads bottom-to-top, like a book spine.
+.toggleLabel {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+// --- Panel -------------------------------------------------------------------
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  // `safe`: falls back to top-aligned when the content is taller than the panel.
+  justify-content: safe center;
+  width: $panel-width;
+  padding: 48px 32px 32px;
+  overflow-y: auto;
+  border-left: 2px solid var(--color-accent);
+  background: var(--color-bg);
+  box-shadow: -10px 0 30px rgb(19 37 74 / 20%);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform $duration $easing,
+    visibility 0s $duration;
+
+  .open & {
+    transform: none;
+    visibility: visible;
+    transition: transform $duration $easing;
+  }
+
+  @include abstract.media-down(lg) {
+    width: $panel-width-lg;
+    padding: 44px 24px 24px;
+  }
+
+  // Phones: same height as the photo, with a compact table (scrolls if it can't fit).
+  @include abstract.media-down(md) {
+    width: $panel-width-md;
+    padding: 14px 14px 12px;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: $navy;
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include abstract.focus-ring(var(--color-accent), 3px);
+  }
+
+  @include abstract.media-down(md) {
+    top: 10px;
+    right: 10px;
+    width: 26px;
+    height: 26px;
+    font-size: 1rem;
+  }
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: abstract.$font-weight-700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-hover);
+
+  @include abstract.media-down(md) {
+    font-size: 0.6875rem;
+  }
+
+  // Narrow phones: the tab already says "Größentabelle"; save the height.
+  @include abstract.media-down(xs) {
+    display: none;
+  }
+}
+
+.title {
+  margin: 6px 0 0;
+  font-size: 1.6rem;
+  font-weight: abstract.$font-weight-700;
+  line-height: 1.2;
+  color: var(--color-heading);
+
+  &::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin-top: 12px;
+    border-radius: abstract.$radius-pill;
+    background: var(--color-accent);
+  }
+
+  @include abstract.media-down(md) {
+    margin-top: 2px;
+    font-size: 1.15rem;
+
+    &::after {
+      width: 48px;
+      height: 3px;
+      margin-top: 6px;
+    }
+  }
+}
+
+.table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: abstract.$radius-md;
+  background: var(--color-bg);
+  box-shadow: 0 0 0 1px var(--color-border);
+  font-size: 1rem;
+  text-align: left;
+
+  th,
+  td {
+    padding: 9px 18px;
+  }
+
+  thead th {
+    background: $navy;
+    color: #fff;
+    font-weight: abstract.$font-weight-700;
+  }
+
+  tbody tr + tr {
+    border-top: 1px solid var(--color-border);
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--color-surface);
+  }
+
+  tbody th {
+    font-weight: abstract.$font-weight-700;
+    color: var(--color-heading);
+    font-variant-numeric: tabular-nums;
+  }
+
+  td {
+    color: var(--color-text);
+  }
+
+  @include abstract.media-down(lg) {
+    font-size: 0.95rem;
+
+    th,
+    td {
+      padding: 8px 14px;
+    }
+  }
+
+  @include abstract.media-down(md) {
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+
+    th,
+    td {
+      padding: 5px 12px;
+    }
+  }
+
+  @include abstract.media-down(xs) {
+    th,
+    td {
+      padding: 4px 10px;
+    }
+  }
+}
+
+.note {
+  margin-top: 14px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+
+  @include abstract.media-down(md) {
+    margin-top: 8px;
+    font-size: 0.6875rem;
+    line-height: 1.35;
+  }
+}
