@@ -1,0 +1,196 @@
+@use '../../../../styles/abstract' as abstract;
+@use '../../../../styles/base/typography' as typo;
+
+.premium {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-border);
+}
+
+.title {
+  @include typo.h1;
+  color: var(--color-heading);
+}
+
+.subtitle {
+  @include typo.text-medium-16;
+  margin-top: 6px;
+  font-size: 1.25rem;
+  color: var(--color-heading);
+
+  &::after {
+    content: '';
+    display: block;
+    width: 84px;
+    height: 4px;
+    margin-top: 12px;
+    border-radius: abstract.$radius-pill;
+    background: var(--color-accent);
+  }
+}
+
+// Photo card; the feature cards float over its blurred left side (desktop/tablet).
+.stage {
+  position: relative;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: abstract.$radius-lg;
+  box-shadow: 0 10px 30px rgb(19 37 74 / 16%);
+  aspect-ratio: 7 / 6;
+
+  @include abstract.media-down(md) {
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+    aspect-ratio: auto;
+  }
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+
+  @include abstract.media-down(md) {
+    position: relative;
+    overflow: hidden;
+    border-radius: abstract.$radius-lg;
+    box-shadow: 0 10px 30px rgb(19 37 74 / 16%);
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% top;
+
+  @include abstract.media-down(md) {
+    height: auto;
+  }
+}
+
+.sizes {
+  position: absolute;
+  right: 3%;
+  bottom: 3.5%;
+  padding: 6px 16px;
+  border: 2px solid rgb(255 255 255 / 85%);
+  border-radius: abstract.$radius-pill;
+  background: abstract.palette('navy', 500);
+  box-shadow: 0 4px 12px rgb(19 37 74 / 30%);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: abstract.$font-weight-700;
+  white-space: nowrap;
+
+  @include abstract.media-down(sm) {
+    padding: 4px 12px;
+    font-size: 0.875rem;
+  }
+}
+
+.features {
+  @include abstract.reset-list;
+  position: absolute;
+  top: 9%;
+  bottom: 9%;
+  left: 3%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(36%, 320px);
+
+  @include abstract.media-down(lg) {
+    top: 4%;
+    bottom: 4%;
+    width: 42%;
+  }
+
+  @include abstract.media-down(md) {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: auto;
+    margin-top: 20px;
+  }
+
+  @include abstract.media-down(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  align-content: center;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1.5px solid var(--color-accent);
+  border-radius: abstract.$radius-md;
+  background: rgb(255 255 255 / 82%);
+  box-shadow: 0 6px 18px rgb(19 37 74 / 14%);
+  backdrop-filter: blur(6px);
+
+  @include abstract.media-down(lg) {
+    padding: 10px 12px;
+  }
+
+  @include abstract.media-down(md) {
+    background: var(--color-surface);
+  }
+}
+
+// Gold ring around the sprite badge (a navy disc with white line art).
+.badge {
+  grid-row: span 2;
+  display: block;
+  width: 52px;
+  height: 52px;
+  border: 3px solid var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgb(19 37 74 / 25%);
+
+  @include abstract.media-down(lg) {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.featureTitle {
+  align-self: end;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: abstract.$font-weight-700;
+  line-height: 1.25;
+  color: var(--color-heading);
+
+  @include abstract.media-down(lg) {
+    font-size: 0.95rem;
+  }
+}
+
+.featureText {
+  align-self: start;
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+
+  @include abstract.media-down(lg) {
+    font-size: 0.8rem;
+  }
+
+  @include abstract.media-down(md) {
+    font-size: 0.875rem;
+  }
+}
