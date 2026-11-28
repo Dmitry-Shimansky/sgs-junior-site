@@ -1,6 +1,7 @@
 import { withBasePath } from '@/src/shared/lib'
 import { Icon } from '@/src/shared/ui/Icon/Icon'
 import styles from './PremiumComfort.module.scss'
+import { SizeGuide } from './SizeGuide'
 
 type Feature = {
   title: string
@@ -55,6 +56,7 @@ export const PremiumComfort = () => {
             loading="lazy"
           />
           <p className={styles.sizes}>Größen 98/104 – 164</p>
+          <SizeGuide />
         </div>
 
         <ul className={styles.features}>
