@@ -22,7 +22,12 @@ export const Header = () => {
         </a>
         <nav aria-label="Hauptnavigation" className={styles.nav}>
           {NAV_ITEMS.map(item => (
-            <TextLink key={item.href} href={item.href}>
+            <TextLink
+              key={item.href}
+              href={item.href}
+              // The logo already links to the start, so "Start" can go on the narrowest screens.
+              className={item.href === toAnchor(ANCHOR.START) ? styles.startLink : undefined}
+            >
               {item.label}
             </TextLink>
           ))}
