@@ -1,4 +1,4 @@
-import { ANCHOR, toAnchor } from '@/src/shared/constants'
+import { ANCHOR } from '@/src/shared/constants'
 import { Container } from '@/src/shared/ui'
 import { Footer } from '@/src/widgets/footer'
 import { Header } from '@/src/widgets/header'
@@ -10,9 +10,6 @@ import styles from './HomePage.module.scss'
 export const HomePage = () => {
   return (
     <div className={styles.page}>
-      <a className="skip-link" href={toAnchor(ANCHOR.CONTENT)}>
-        Zum Inhalt springen
-      </a>
       <div className={styles.shell}>
         <Header />
         <main id={ANCHOR.CONTENT}>
