@@ -129,7 +129,7 @@
   align-content: center;
   align-items: center;
   padding: 14px 16px;
-  border: 1px solid rgb(255 255 255 / 70%);
+  border: 1.5px solid var(--color-accent);
   border-radius: abstract.$radius-md;
   background: rgb(255 255 255 / 82%);
   box-shadow: 0 6px 18px rgb(19 37 74 / 14%);
@@ -140,7 +140,6 @@
   }
 
   @include abstract.media-down(md) {
-    border-color: var(--color-border);
     background: var(--color-surface);
   }
 }
