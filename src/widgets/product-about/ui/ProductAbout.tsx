@@ -3,6 +3,7 @@ import { AMAZON_URL, ANCHOR } from '@/src/shared/constants'
 import { withBasePath } from '@/src/shared/lib'
 import { Button, Section } from '@/src/shared/ui'
 import { Icon } from '@/src/shared/ui/Icon/Icon'
+import { PremiumComfort } from './PremiumComfort'
 import styles from './ProductAbout.module.scss'
 
 type Callout = {
@@ -91,7 +92,7 @@ export const ProductAbout = () => {
           </p>
         </div>
       </div>
-
+      <PremiumComfort />
       <div className={styles.cta}>
         <Button href={AMAZON_URL} external size="lg">
           Auf Amazon entdecken
