@@ -1,7 +1,7 @@
 import { withBasePath } from '@/src/shared/lib'
 import { Icon } from '@/src/shared/ui/Icon/Icon'
+import { SizeGuide, type SizeGuideRow } from '../SizeGuide'
 import styles from './PremiumComfort.module.scss'
-import { SizeGuide } from './SizeGuide'
 
 type Feature = {
   title: string
@@ -38,6 +38,16 @@ const FEATURES: Feature[] = [
   },
 ]
 
+const SIZES: SizeGuideRow[] = [
+  { size: '98/104', age: '2–4 Jahre' },
+  { size: '110/116', age: '4–6 Jahre' },
+  { size: '122/128', age: '6–8 Jahre' },
+  { size: '134/140', age: '8–10 Jahre' },
+  { size: '146/152', age: '10–12 Jahre' },
+  { size: '158/164', age: '12–14 Jahre' },
+  { size: '170/176', age: '14–16 Jahre' },
+]
+
 /** Tank tops / undershirts teaser: photo with feature cards laid over its faded left side. */
 export const PremiumComfort = () => {
   return (
@@ -56,7 +66,14 @@ export const PremiumComfort = () => {
             loading="lazy"
           />
           <p className={styles.sizes}>Größen 98/104 – 164</p>
-          <SizeGuide />
+          <SizeGuide
+            eyebrow="Größentabelle"
+            toggleLabel="Größentabelle Unterhemden & Tanktops"
+            closeLabel="Größentabelle Unterhemden & Tanktops schließen"
+            columns={['Größe', 'Alter']}
+            rows={SIZES}
+            note="Altersangaben sind Richtwerte – maßgeblich ist die Körpergröße in cm."
+          />
         </div>
 
         <ul className={styles.features}>

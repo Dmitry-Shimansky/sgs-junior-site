@@ -22,12 +22,52 @@ $fig-h: 440;
   background: var(--color-accent);
 }
 
+// One-column grid with explicit rows, so the size guide area can overlay exactly
+// the title + product rows (and leave the waistband out once it stacks below).
 .section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  // Clipped sideways: the size guide slides in from the right.
+  overflow-x: clip;
   padding-top: 32px;
   border-top: 1px solid var(--color-border);
+
+  // Every item sits in the single column (an explicit column lets the guide area
+  // overlap the other rows instead of pushing them into a new column).
+  > * {
+    grid-column: 1;
+  }
+
+  > h2 {
+    grid-row: 1;
+  }
+}
+
+// Rows 1–3: title, subtitle and product (the whole layout on wide screens).
+.guideArea {
+  position: relative;
+  grid-row: 1 / span 3;
+  grid-column: 1;
+  // Start at the section's top line.
+  margin-top: -32px;
+  --size-guide-width: 53%;
+
+  // Small laptops: the section is shorter, so tighten the table rows to fit.
+  @media (width < 1200px) {
+    --size-guide-cell-py: 6px;
+  }
+
+  // Stacked: run down to the line above the waistband block, and lift the tab
+  // (centre 120px down) into the empty space beside the title, clear of the callouts.
+  @include abstract.media-down(xl) {
+    margin-bottom: -32px;
+    --size-guide-toggle-top: 120px;
+    --size-guide-toggle-top-md: 120px;
+  }
 }
 
 .subtitle {
+  grid-row: 2;
   @include typo.text-medium-16;
   margin-top: -10px;
   font-size: 1.25rem;
@@ -41,13 +81,15 @@ $fig-h: 440;
 
 .layout {
   display: grid;
+  grid-row: 3;
   grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
   align-items: start;
   gap: 32px;
   margin-top: 24px;
 
+  // Stacked: figure and waistband become their own section rows (3 and 4).
   @include abstract.media-down(xl) {
-    grid-template-columns: 1fr;
+    display: contents;
   }
 }
 
@@ -57,6 +99,12 @@ $fig-h: 440;
   position: relative;
   container-type: inline-size;
   margin: 0;
+
+  @include abstract.media-down(xl) {
+    grid-row: 3;
+    grid-column: 1;
+    margin-top: 24px;
+  }
   aspect-ratio: #{$fig-w} / #{$fig-h};
 
   @include abstract.media-down(md) {
@@ -202,6 +250,12 @@ $fig-h: 440;
 .waistband {
   padding-left: 28px;
   border-left: 1px solid var(--color-border);
+
+  @include abstract.media-down(xl) {
+    grid-row: 4;
+    grid-column: 1;
+    margin-top: 32px;
+  }
 
   @include abstract.media-down(xl) {
     display: grid;
