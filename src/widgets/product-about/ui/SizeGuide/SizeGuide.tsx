@@ -4,21 +4,46 @@ import { useEffect, useId, useRef, useState } from 'react'
 import clsx from 'clsx'
 import styles from './SizeGuide.module.scss'
 
-const SIZES = [
-  { size: '98/104', age: '2–4 Jahre' },
-  { size: '110/116', age: '4–6 Jahre' },
-  { size: '122/128', age: '6–8 Jahre' },
-  { size: '134/140', age: '8–10 Jahre' },
-  { size: '146/152', age: '10–12 Jahre' },
-  { size: '158/164', age: '12–14 Jahre' },
-  { size: '170/176', age: '14–16 Jahre' },
-]
+export type SizeGuideRow = {
+  size: string
+  age: string
+}
+
+export type SizeGuideProps = {
+  /** Small label above the heading, e.g. "Größentabelle · Boxershorts". */
+  eyebrow: string
+  /** Accessible names: should start with the visible "Größentabelle". */
+  toggleLabel: string
+  closeLabel: string
+  /** Line under the heading. */
+  description?: string
+  /** Header cells: [size column, age column]. */
+  columns: [string, string]
+  rows: SizeGuideRow[]
+  /** Small print under the table. */
+  note?: string
+  /** Heading level inside the panel, to fit the surrounding outline. */
+  headingLevel?: 'h3' | 'h4'
+}
 
 /**
- * Vertical "Größentabelle" tab on the photo's right edge. It slides a size table
- * in from the right over the photo (a side sheet on phones).
+ * Vertical "Größentabelle" tab on the right edge of its positioned parent. It slides a
+ * size table in from the right over that parent and dims the rest.
+ *
+ * Panel width can be tuned from the parent with `--size-guide-width`,
+ * `--size-guide-width-lg` and `--size-guide-width-md`.
  */
-export const SizeGuide = () => {
+export const SizeGuide = (props: SizeGuideProps) => {
+  const {
+    eyebrow,
+    toggleLabel,
+    closeLabel,
+    description,
+    columns,
+    rows,
+    note,
+    headingLevel: Heading = 'h4',
+  } = props
   const [open, setOpen] = useState(false)
   const panelId = useId()
   const titleId = useId()
@@ -52,6 +77,7 @@ export const SizeGuide = () => {
         ref={toggleRef}
         type="button"
         className={styles.toggle}
+        aria-label={toggleLabel}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(value => !value)}
@@ -82,26 +108,27 @@ export const SizeGuide = () => {
           ref={closeRef}
           type="button"
           className={styles.close}
-          aria-label="Größentabelle schließen"
+          aria-label={closeLabel}
           onClick={() => setOpen(false)}
         >
           <span aria-hidden="true">×</span>
         </button>
 
-        <p className={styles.eyebrow}>Größentabelle</p>
-        <h4 id={titleId} className={styles.title}>
+        <p className={styles.eyebrow}>{eyebrow}</p>
+        <Heading id={titleId} className={styles.title}>
           Welche Größe passt?
-        </h4>
+        </Heading>
+        {description && <p className={styles.description}>{description}</p>}
 
         <table className={styles.table}>
           <thead>
             <tr>
-              <th scope="col">Größe</th>
-              <th scope="col">Alter</th>
+              <th scope="col">{columns[0]}</th>
+              <th scope="col">{columns[1]}</th>
             </tr>
           </thead>
           <tbody>
-            {SIZES.map(({ size, age }) => (
+            {rows.map(({ size, age }) => (
               <tr key={size}>
                 <th scope="row">{size}</th>
                 <td>{age}</td>
@@ -110,9 +137,7 @@ export const SizeGuide = () => {
           </tbody>
         </table>
 
-        <p className={styles.note}>
-          Altersangaben sind Richtwerte – maßgeblich ist die Körpergröße in cm.
-        </p>
+        {note && <p className={styles.note}>{note}</p>}
       </div>
     </div>
   )
