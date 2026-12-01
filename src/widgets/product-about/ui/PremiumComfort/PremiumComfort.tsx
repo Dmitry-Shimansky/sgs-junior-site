@@ -59,7 +59,7 @@ export const PremiumComfort = () => {
         <div className={styles.media}>
           <img
             className={styles.image}
-            src={withBasePath('/images/junge_ohne_icons.png')}
+            src={withBasePath('/images/set-blue-kid.png')}
             alt="Lachender Junge in grauem Tanktop und schwarzen Boxershorts zeigt stolz seine Muskeln"
             width="1024"
             height="1054"
