@@ -93,7 +93,7 @@ export const ProductAbout = () => {
           <div className={styles.waistband}>
             <img
               className={styles.waistbandImage}
-              src={withBasePath('/images/waistband.png')}
+              src={withBasePath('/images/waistband-navy.png')}
               alt="Nahaufnahme des schwarzen Markenbunds mit weißem SGS-Logo"
               width="640"
               height="392"
