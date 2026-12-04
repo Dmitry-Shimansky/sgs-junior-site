@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import clsx from 'clsx'
 import styles from './SizeGuide.module.scss'
+import {Icon} from "@/src/shared/ui/Icon/Icon";
 
 export type SizeGuideRow = {
   size: string
@@ -82,24 +83,7 @@ export const SizeGuide = (props: SizeGuideProps) => {
         aria-controls={panelId}
         onClick={() => setOpen(value => !value)}
       >
-        {/* Inline: the sprite's arrow-left has a fixed black fill, invisible on navy. */}
-        <svg
-          className={styles.toggleIcon}
-          viewBox="0 0 16 16"
-          width="14"
-          height="14"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <polyline
-            points="10,3 5,8 10,13"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <Icon iconId={"size-arrow"} viewBox="0 0 16 16" size={14} className={styles.toggleIcon} />
         <span className={styles.toggleLabel}>Größentabelle</span>
       </button>
 
