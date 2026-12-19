@@ -1,5 +1,6 @@
 import { withBasePath } from '@/src/shared/lib'
 import { Icon } from '@/src/shared/ui/Icon/Icon'
+import { ColourPicker, type ColourPickerRow } from '../ColourPicker'
 import { SizeGuide, type SizeGuideRow } from '../SizeGuide'
 import styles from './PremiumComfort.module.scss'
 
@@ -48,12 +49,23 @@ const SIZES: SizeGuideRow[] = [
   { size: '170/176', age: '14–16 Jahre' },
 ]
 
+// Defaults match the photo: grey tank top, black boxer shorts.
+const COLOUR_ROWS: ColourPickerRow[] = [
+  { kind: 'unterhemden', label: 'Unterhemd', defaultColour: 'grau' },
+  { kind: 'boxershorts', label: 'Boxershorts', defaultColour: 'schwarz' },
+]
+
 /** Tank tops / undershirts teaser: photo with feature cards laid over its faded left side. */
 export const PremiumComfort = () => {
   return (
     <div className={styles.premium}>
-      <h3 className={styles.title}>Premium Komfort für jeden Tag</h3>
-      <p className={styles.subtitle}>Unterhemden &amp; Tanktops für Jungen</p>
+      <div className={styles.header}>
+        <div className={styles.heading}>
+          <h3 className={styles.title}>Premium Komfort für jeden Tag</h3>
+          <p className={styles.subtitle}>Unterhemden &amp; Tanktops für Jungen</p>
+        </div>
+        <ColourPicker rows={COLOUR_ROWS} />
+      </div>
 
       <div className={styles.stage}>
         <div className={styles.media}>

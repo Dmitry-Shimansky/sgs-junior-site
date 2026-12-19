@@ -1,3 +1,14 @@
+export type ProductKind = 'boxershorts' | 'unterhemden'
+
+export type ProductColourId = 'schwarz' | 'blau' | 'grau' | 'bordeauxrot' | 'petrol' | 'hellblau'
+
+export type ProductColour = {
+  id: ProductColourId
+  /** German display name, e.g. "Bordeauxrot". */
+  name: string
+  hex: string
+}
+
 export type ProductSet = {
   id: string
   title: string
@@ -8,4 +19,7 @@ export type ProductSet = {
   alt: string
   composition: string
   amazonUrl: string
+  kind: ProductKind
+  /** Colours in the set, in palette order. */
+  colours: ProductColourId[]
 }

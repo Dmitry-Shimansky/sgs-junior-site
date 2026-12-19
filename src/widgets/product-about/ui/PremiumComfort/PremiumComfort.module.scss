@@ -7,6 +7,19 @@
   border-top: 1px solid var(--color-border);
 }
 
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+// The heading wraps before the picker drops below it.
+.heading {
+  flex: 1 1 300px;
+}
+
 .title {
   @include typo.h1;
   color: var(--color-heading);
